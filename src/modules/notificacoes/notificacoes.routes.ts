@@ -4,8 +4,14 @@ import { authService } from "../auth/auth.service";
 
 const router = Router();
 
+function extractToken(req: Request): string | undefined {
+  const auth = req.headers.authorization;
+  if (auth?.startsWith("Bearer ")) return auth.slice(7);
+  return req.query.token as string | undefined;
+}
+
 router.get("/stream", async (req: Request, res: Response) => {
-  const token = req.query.token as string | undefined;
+  const token = extractToken(req);
   if (!token) return res.status(401).json({ error: "Token não fornecido" });
 
   const user = await authService.authenticate(token);
