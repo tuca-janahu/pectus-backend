@@ -40,6 +40,7 @@
     "multer": "^2.5.0",
     "pg": "8.16.3",
     "resend": "^6.26.0",
+    "swagger-ui-dist": "^5.36.0",
     "zod": "^4.6.6"
   },
   "devDependencies": {
@@ -49,6 +50,7 @@
     "@types/multer": "^2.3.0",
     "@types/node": "^26.2.0",
     "@types/pg": "8.15.6",
+    "@types/swagger-ui-dist": "^3.30.6",
     "prisma": "7.10.1",
     "tsx": "^4.23.12",
     "typescript": "^7.0.2",

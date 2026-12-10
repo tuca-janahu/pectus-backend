@@ -4,4 +4,6 @@ dist
 src/generated/prisma
 .npm-cache/
 npm-debug.log*
+tmp/
 .vscode
+/output/pdf/
