@@ -9,6 +9,7 @@ import logsRouter from "./modules/logs/logs.routes";
 import pacientesRouter from "./modules/pacientes/pacientes.routes";
 import notificacoesRouter from "./modules/notificacoes/notificacoes.routes";
 import dashboardRouter from "./modules/dashboard/dashboard.routes";
+import docsRouter from "./docs/docs.routes";
 
 const app = express();
 const port = Number(process.env.PORT) || 3000;
@@ -22,6 +23,8 @@ app.use(
 );
 app.use(express.json());
 
+// Public documentation must precede the existing router-wide authentication at /.
+app.use("/docs", docsRouter);
 app.use("/auth", authRouter);
 app.use("/contas", contasRouter);
 app.use("/", atendimentosRouter);
